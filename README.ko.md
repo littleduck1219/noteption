@@ -1,157 +1,254 @@
-<h1 align="center">AI OS Wiki</h1>
+[English](README.md) · **한국어**
 
-<p align="center">
-  <em>에이전트는 세션이 끝나면 전부 잊는다. 이 플러그인은 기억하게 만든다.</em>
-</p>
+![Noteption — Your projects. Your memory.](docs/brand/readme-hero.png)
 
-<p align="center">
-  <sub><a href="README.md">English</a></sub>
-</p>
+# Noteption
 
----
+**지난 작업을 다시 설명하는 대신, 기록에서 이어가세요.**
 
-새 에이전트 세션은 언제나 0에서 시작한다: 코드를 grep하고, 프로젝트 상태를 추측하고, 지난주에 답했던 질문을 또 묻는다. 코드에는 *왜* SQLite를 골랐는지, *뭘* 하던 중이었는지, *어떻게* 배포하는지가 적혀 있지 않다.
+프로젝트 위키와 개발 기록을 Markdown으로 관리하고, AI 에이전트가 필요한 맥락을 찾아 다음 작업에 활용하도록 연결합니다.
 
-AI OS Wiki는 Claude Code / Codex 플러그인 + 작은 CLI다. 각 프로젝트를 Obsidian vault 안의 구조화된 프로젝트 위키(Active Context, Decision Log, Runbook, Session Brief, Issue Records)에 연결하고, 매 세션에 그 위키를 읽고 유지하라는 규칙을 주입한다. 위키가 에이전트의 장기기억이 되고, repo는 깨끗하게 유지된다.
+[프로젝트 소개](#프로젝트-소개) · [기대할-수-있는-효과](#기대할-수-있는-효과) · [지원 환경](#지원-환경) · [사용 방법](#사용-방법) · [자주 묻는 질문](#자주-묻는-질문)
 
-## Before / after
+## 프로젝트 소개
 
-새 세션에 *"이 프로젝트에서 지금 뭘 작업 중이고 어디까지 됐어?"* 라고 물었을 때 — 아래 두 답변은 벤치마크 실행에서 그대로 가져온 것이다.
+새 AI 세션을 열 때마다 프로젝트 구조, 이전 결정, 남은 작업을 다시 설명한 적이 있나요? 대화 안에만 남긴 맥락은 나중에 찾거나 다른 도구에서 이어 쓰기 어렵습니다.
 
-위키 없이:
+Noteption은 이 맥락을 **프로젝트와 연결된 Markdown 기록**으로 남기는 도구입니다. macOS 앱에서 문서를 직접 관리하고, CLI와 Codex·Claude Code 플러그인으로 개발 흐름 안에서 읽고 기록할 수 있습니다. 일반 폴더와 Obsidian 볼트를 모두 사용합니다.
 
-> 모르겠습니다. 이 프로젝트(orbit-notes, 작은 노트 API)에는 AI OS Wiki 포인터도 상세한 프로젝트 문서도 없습니다. README에는 기본 실행 방법만 있습니다. 무엇을 작업 중인지 알려주셔야 합니다.
+예를 들어 기능 개발을 마치면 변경 내용과 검증 결과를 작업 기록에 남기고, 다음 세션에서는 현재 상태와 미완료 항목을 확인해 이어갑니다. 오류는 이슈로, 결정 이유는 Decision Log로, 여러 프로젝트에 재사용할 지식은 공용 치트시트로 관리합니다.
 
-위키 연결 후:
+### 앱 화면
 
-> JSON 파일 저장소에서 SQLite로 마이그레이션 중이며 약 절반 진행됐습니다: SQLite 스키마 설계는 완료, 쓰기 경로는 미구현. 다음 작업: 마이그레이션 완료(`store.mjs` 교체) 후 `DELETE /notes/:id` 엔드포인트 추가. 지난 세션에서는 `listNotes` 페이지네이션의 off-by-one 버그를 수정했습니다.
+![Noteption 프로젝트 목록과 위키 프로젝트 선택](docs/screenshots/project-picker.png)
 
-## Numbers
+프로젝트 목록에서 위키를 열 프로젝트를 선택합니다. 위 화면은 개인정보가 없는 데모 데이터로 촬영한 브라우저 실행 화면입니다.
 
-실제 headless 에이전트(`claude -p`, Haiku)로 측정했다. 답이 위키에만 존재하는 fixture repo에서 프로젝트 컨텍스트 질문 8개를 던지고 — 일주일 만에 프로젝트로 돌아온 상황과 같다 — 답변을 judge 모델이 사실 단위로 채점한다 (arm당 질문별 3회 실행, arm당 채점 대상 사실 51개).
+## 기대할 수 있는 효과
 
-<p align="center">
-  <img src="assets/benchmark-recall.svg" width="720" alt="막대 그래프: 순정 에이전트는 프로젝트 사실의 8%(51개 중 4개), AI OS Wiki 연결 시 84%(51개 중 43개) 회상">
-</p>
+### 새 세션에서도 이어지는 개발 맥락
 
-<div align="center">
-<table>
-  <tr><th></th><th>fact recall</th></tr>
-  <tr><td>순정 에이전트 (코드만)</td><td><strong>8%</strong> (4/51 facts)</td></tr>
-  <tr><td><strong>AI OS Wiki 연결</strong></td><td><strong>84%</strong> (43/51 facts)</td></tr>
-</table>
-</div>
+현재 상태와 다음 작업을 Active Context와 Session Brief에 정리합니다. 에이전트는 연결된 기록을 찾아 작업을 시작할 수 있고, 사람도 같은 문서를 읽고 수정할 수 있습니다.
 
-이 격차가 핵심이다: 진행 상황, 과거 결정, 배포 절차, 알려진 이슈는 애초에 코드에 없다. `node benchmarks/run.mjs`로 재현할 수 있다 — 방법론, fixture, 원본 결과는 [benchmarks/](benchmarks/)에 있다.
+### 결과와 결정 이유를 함께 보관
 
-## Install
+무엇을 수정했는지뿐 아니라 왜 결정했는지, 어디까지 검증했는지, 무엇이 남았는지를 구분해 기록합니다. 시간이 지난 뒤에도 변경의 배경을 찾아볼 수 있습니다.
 
-플러그인은 작은 Node.js lifecycle hook 두 개를 실행하므로 `node`가 PATH에 있어야 한다.
+### 여러 프로젝트에서 재사용하는 지식
 
-### Claude Code
+공식, 절차, 실무 팁은 공용 치트시트 원본 하나로 관리하고 관련 프로젝트와 연결합니다. 프로젝트마다 같은 내용을 복사해 따로 관리할 필요를 줄입니다.
 
-아래 두 명령을 각각 따로 보낸다:
+### 필요한 원문으로 확인하는 답변
 
-```
-/plugin marketplace add littleduck1219/ai-os-wiki-cli
-```
+CLI와 읽기 전용 MCP는 질문에 맞는 소스·문서 원문과 경로·행·해시를 제공합니다. 전체 자료를 매번 읽는 대신 필요한 범위를 조회하고, 근거가 부족한 부분을 추가로 확인할 수 있습니다.
 
-```
-/plugin install ai-os-wiki@ai-os-wiki
-```
+이 효과는 기록을 남기고 최신 상태로 관리하는 흐름을 전제로 합니다. 시간·토큰 절감이나 답변 정확도 향상을 일괄 보장하는 측정치는 제공하지 않습니다.
 
-터미널에서 직접:
+## 지원 환경
 
-```bash
-claude plugin marketplace add littleduck1219/ai-os-wiki-cli
-claude plugin install ai-os-wiki@ai-os-wiki
-```
+| 구성 | 지원 내용 |
+| --- | --- |
+| 데스크톱 앱 | Apple Silicon macOS에서 저장소 설정, 프로젝트 연결, 위키·치트시트 관리 |
+| CLI | Node.js 18 이상에서 연결·설정·이슈 기록·원문 조회 |
+| 에이전트 플러그인 | Codex·Claude Code의 목적별 스킬과 세션 훅 |
+| MCP | 프로필과 프로젝트를 지정하는 읽기 전용 원문 조회 |
+| 지식 저장소 | 일반 Markdown 폴더 또는 Obsidian 볼트 |
 
-### Codex
+**현재 개발 중이며 소스 실행·로컬 빌드 기준으로 안내합니다.** 데스크톱은 Intel Mac·Windows·Linux를 지원하지 않습니다. 공개 배포용 macOS 서명·공증은 아직 완료되지 않았습니다. CLI의 Windows·Linux 검증 범위는 별도로 확인해야 합니다.
+
+## 사용 방법
+
+### CLI로 시작하기
+
+#### 1. CLI 설치
+
+소스에서 설치합니다.
 
 ```bash
-codex plugin marketplace add littleduck1219/ai-os-wiki-cli
-codex plugin add ai-os-wiki@ai-os-wiki
+git clone https://github.com/littleduck1219/noteption.git
+cd noteption
+npm ci
+npm run install:local
 ```
 
-`codex`를 실행해 `/hooks`에서 lifecycle hook 두 개를 신뢰하고 새 스레드를 연다.
+전역 명령을 설치하지 않고 `node /path/to/noteption/bin/noteption.mjs`로도 실행할 수 있습니다.
 
-## 프로젝트 연결
+#### 2. 지식 저장소 지정
 
-처음 쓰는 컴퓨터에서는 vault를 한 번만 초기화한다 — 새 세션이 미설정을 감지하면 vault 경로를 먼저 물어보기도 한다:
+먼저 사용할 폴더를 준비한 뒤 경로를 저장합니다.
 
 ```bash
-npx github:littleduck1219/ai-os-wiki-cli init --vault "/path/to/obsidian-vault"
+noteption config set-storage \
+  --root "/path/to/knowledge" \
+  --kind directory \
+  --projects-root "Projects" \
+  --cheatsheets-root "Cheatsheets"
+
+noteption config show
 ```
 
-이 명령은 설정 폴더(기본 `AI OS Settings/`)와 `ai-os.json`을 만든다 — 프로젝트 위키가 생성될 위치(`projectsRoot`)와 Atlas 넘버링 연동 설정이 여기 담긴다. 이 파일은 vault와 함께 동기화되므로 다른 머신에서는 vault 경로만 알려주면 된다. 이미 자기 구조가 있는 vault라면 새 폴더를 만들지 말고 기존 구조에 맞춘다:
+Obsidian 볼트는 `--kind obsidian`을 사용합니다. Atlas 분류는 선택 사항이며 기본 비활성화입니다. 저장 위치 설정을 바꾸는 것만으로 기존 문서가 이동되지는 않습니다. 기존 설정을 변경할 때는 사용자 지정 경로와 Atlas 옵션도 함께 확인하세요.
+
+#### 3. 프로젝트 연결
+
+실제 프로젝트 경로를 지정하고 미리보기를 확인한 뒤 적용합니다.
 
 ```bash
-npx github:littleduck1219/ai-os-wiki-cli init --vault "/path/to/vault" \
-  --settings-folder "60.AI OS" --projects-root "60.AI OS/Projects"
+noteption setup --project-path "/path/to/project" --dry-run
+noteption setup --project-path "/path/to/project"
 ```
 
-그다음 연결할 프로젝트 안의 세션에서:
+홈 디렉터리에서 `setup`을 실행하지 않습니다. 이미 연결된 프로젝트는 기존 등록을 재사용합니다.
+
+### macOS 앱으로 시작하기
+
+개발에는 Apple Silicon Mac, Node.js 22.13 이상, Rust stable, Xcode Command Line Tools가 필요합니다.
+
+```bash
+# 저장소 루트에서 실행
+npm ci
+npm --prefix desktop ci
+npm run desktop:dev
+```
+
+앱에서 **저장소 설정 → 프로젝트 폴더 선택 → 변경 파일 미리보기 → 연결 적용** 순서로 시작합니다. 연결 후 프로젝트 위키와 공용 치트시트를 관리할 수 있습니다.
+
+Obsidian 감지는 등록된 볼트 목록을 사용하며, 폴더를 직접 선택할 수도 있습니다. 앱은 `.obsidian` 설정을 수정하지 않습니다. 설치된 앱 실행에는 별도의 Node.js가 필요하지 않습니다.
+
+로컬 앱을 빌드하려면:
+
+```bash
+npm run desktop:build
+```
+
+결과물: `desktop/src-tauri/target/release/bundle/macos/noteption.app`
+
+### AI 에이전트 연결
+
+저장소에 포함된 설치 정의와 명령 예시입니다. 호스트 버전과 설치된 플러그인에 따라 사용 가능한 기능이 달라질 수 있습니다.
+
+#### Codex
+
+```bash
+codex plugin marketplace add littleduck1219/noteption
+codex plugin add noteption@noteption
+```
+
+#### Claude Code
+
+```bash
+claude plugin marketplace add littleduck1219/noteption
+claude plugin install noteption@noteption
+```
+
+설치 후 새 세션에서 목적에 맞는 스킬을 사용합니다.
+
+| 스킬 | 용도 |
+| --- | --- |
+| `noteption` | 프로젝트 연결 진입점 |
+| `project` | 진행 상황·작업 기록·결정·이슈·후속 작업 |
+| `wiki` | 프로젝트 지식 검색·정리·편집 |
+| `cheatsheet` | 재사용할 지식과 프로젝트 관계 관리 |
+
+요청 예시:
 
 ```text
-/ai-os-wiki 이 프로젝트를 AI OS Wiki에 연결해줘
+이 프로젝트를 noteption에 연결해줘.
+오늘 개발한 내용과 검증 결과를 기록해줘.
+이 기능의 결정 이유를 프로젝트 위키에서 찾아줘.
+이 오류를 이슈로 기록하고 후속 작업을 정리해줘.
 ```
 
-끝. 이후 그 프로젝트의 새 세션은 코드를 만지기 전에 위키를 읽고, 작업하면서 결정·이슈·후속 작업을 위키에 기록한다.
+플러그인 설치와 프로젝트 연결은 별개입니다. 기존 연결을 읽거나 기록하기 위해 setup을 다시 실행할 필요는 없습니다.
 
-## 생성되는 것
+## 프로젝트 기억 구조
 
-vault 설정의 projects root(`ai-os.json`의 `projectsRoot`, 기본 `AI OS Settings/Projects/{project-slug}`) 아래:
+프로젝트별 기록은 역할에 따라 나눕니다.
 
-```text
-📒 {project}                      프로젝트 루트
-📕 {project} Features / Assets / Operations
-📗 {project} Active Context       지금 작업 중인 것
-📗 {project} Runbook              실행·배포·운영 방법
-📗 {project} Decision Log         무엇을 왜 선택했는지
-📗 {project} Session Brief        지난 세션이 끝난 지점
-91 Work Records/📕 …              작업 단위별 기록
-92 Follow-ups/📕 …                작업 중 발견한 미래의 수정거리
-Issues/📕 {project} Issue Map     알려진 이슈와 인식 규칙
-```
+| 문서 | 역할 |
+| --- | --- |
+| Project Root | 프로젝트 진입점 |
+| Features / Assets | 기능·도메인 지식과 공용 자산 |
+| Active Context / Session Brief | 현재 상태와 다음 세션 인계 |
+| Runbook | 설치·실행·빌드·운영 방법 |
+| Decision Log | 결정의 근거와 영향 |
+| Work Records | 작업과 검증 이력 |
+| Issue Map / Issue Records | 오류 식별·분석·대응 기록 |
+| Follow-ups | 나중에 처리할 작업 |
 
-repo에는 포인터 파일(`CLAUDE.md`, `CODEX.md`, `GEMINI.md`)만 쓴다. 기존 팀 파일은 보존된다 — CLI는 덮어쓰지 않고 표시된 포인터 블록만 추가하며, `.gitignore` 항목으로 개인 포인터가 repo에 들어가지 않게 한다.
+기본 작업 기록은 `90 Operations/91 Work Records/`, 후속 작업은 `90 Operations/92 Follow-ups/` 아래에 둡니다. Runbook의 미확인 항목은 검토가 필요하며, 문서가 생성됐다는 사실이 실행 검증 완료를 뜻하지는 않습니다.
 
-파일명 이모지는 장식이 아니라 구조적 정렬 키다: `📒` 프로젝트 루트, `📕` 허브·인덱스, `📗` 운영 문서, `📘` 말단 기록.
+설정은 `~/.noteption/config.json`, 프로젝트 등록은 `~/.noteption/projects.json`에서 관리합니다. 프로젝트의 기존 팀 규칙과 사람이 작성한 위키 내용은 보존하는 것을 기준으로 합니다.
 
-Atlas가 켜져 있으면(기본값) 프로젝트 루트마다 `Atlas:` frontmatter로 프로젝트 커넥터 노트(기본 `📚 515 Project Wiki`)에 연결되고 커넥터 목록에도 자동 등록된다 — 모든 프로젝트 위키가 vault 인덱스에서 닿는다. 끄려면 `ai-os init --no-atlas` 또는 `ai-os.json`에서 `"atlas": {"enabled": false}`.
+## 원문 조회와 MCP
 
-## CLI 레퍼런스
+프로젝트에 연결된 지식과 소스에서 필요한 근거를 조회할 수 있습니다.
 
 ```bash
-ai-os init --vault "/path" # 1회성 vault 초기화: 설정 폴더, ai-os.json, Atlas 커넥터
-ai-os setup                # 현재 폴더 연결 (vault·이름·slug 자동 추론)
-ai-os setup --dry-run      # 쓰지 않고 미리보기
-ai-os config set-vault --vault "/path"
-ai-os config show
-ai-os connect-project --vault … --project-name … --project-slug … --project-path …
-ai-os record-issue --title … --summary … --error-signature … --recognition-rule …
+noteption retrieve \
+  --project-path "/path/to/project" \
+  --format numbered \
+  --query "이 기능의 현재 동작과 검증 결과는?"
 ```
 
-전역 설치는 `npm install -g ai-os-wiki-cli`, 일회 실행은 `npx github:littleduck1219/ai-os-wiki-cli`, 로컬은 `npm run install:local`. `setup`은 홈 디렉터리에서 실행을 거부한다 — 프로젝트 폴더에서 실행하거나 `--project-path`를 넘긴다.
+알고 있는 파일의 특정 행을 읽으려면:
 
-## 플러그인 구조
-
-Claude Code와 Codex는 hook 정의 하나(`hooks/claude-codex-hooks.json`)를 공유한다. 설치되면 SessionStart hook이 `AGENTS.md`의 AI OS Wiki 규칙을 세션에 주입하고, UserPromptSubmit hook이 매 프롬프트마다 유지한다. `/ai-os-wiki` command와 skill은 프로젝트 연결을 위한 수동 진입점이다.
-
-```text
-.claude-plugin/plugin.json        Claude Code 플러그인 매니페스트
-.claude-plugin/marketplace.json   Claude Code 마켓플레이스 정의
-.codex-plugin/plugin.json         Codex 플러그인 매니페스트
-.agents/plugins/marketplace.json  Codex 마켓플레이스 정의
-AGENTS.md                         주입되는 AI OS Wiki 규칙
-hooks/claude-codex-hooks.json     공용 hook 정의
-commands/ai-os-wiki.toml          /ai-os-wiki command
-skills/ai-os-wiki/SKILL.md        ai-os-wiki skill
+```bash
+noteption source-read \
+  --project-path "/path/to/project" \
+  --file "src/example.ts" --start 1 --end 80
 ```
 
-로컬 checkout을 한 세션에서만 테스트하려면 `claude --plugin-dir /path/to/ai-os-wiki-cli`.
+읽기 전용 MCP 서버는 프로필과 프로젝트를 명시해 시작합니다.
 
-## Publish
+```bash
+noteption mcp --home "/path/to/profile" --project-path "/path/to/project"
+```
 
-플러그인 배포는 `main`에 push하면 끝 — 마켓플레이스가 이 repo를 직접 바라본다. npm 배포 전에는 `npm run check && npm run pack:dry-run`, 그다음 `npm publish`.
+조회 결과는 원문 근거이며 답변의 정확성이나 완전성을 보증하지 않습니다. 반환 범위와 생략 여부를 확인하고 필요한 조건을 추가로 읽어야 합니다. 준비된 소스 탐색 등 실험적 기능과 세부 계약은 [상세 참고 문서](README.reference.md)를 확인하세요.
+
+## 자주 묻는 질문
+
+### Obsidian이 꼭 필요한가요?
+
+아니요. 일반 폴더도 지식 저장소로 사용할 수 있습니다. 다만 생성 문서 일부는 위키 링크 문법을 사용하므로 링크 표시 방식은 사용하는 Markdown 편집기에 따라 다릅니다.
+
+### 기록은 어디에 저장되나요?
+
+문서 원본은 선택한 로컬 폴더나 볼트에 저장합니다. 설정과 프로젝트 등록은 `~/.noteption/`에서 관리합니다. AI 에이전트와 함께 사용할 때 전달되는 문맥과 외부 처리는 사용하는 호스트·모델 제공자의 설정을 따릅니다.
+
+### 앱이 모든 대화를 자동으로 기억하나요?
+
+모든 대화를 그대로 수집하는 방식은 아닙니다. 연결된 프로젝트의 문서를 읽고, 스킬과 요청에 따라 작업·결정·이슈 등 필요한 내용을 기록합니다. 중요한 결과는 저장된 문서에서 확인할 수 있습니다.
+
+### 이미 연결한 프로젝트를 다시 설정해야 하나요?
+
+아니요. 기존 프로젝트 등록을 재사용합니다. 저장 위치 설정 변경과 기존 문서 이동은 별개의 작업입니다.
+
+### 플러그인과 MCP는 어떻게 다른가요?
+
+플러그인은 프로젝트 지식을 읽고 기록하는 작업 흐름을 제공합니다. MCP는 선택한 프로젝트의 원문을 읽는 도구 인터페이스이며, 현재 읽기 전용입니다. MCP 설정만으로 기록 작성이나 프로젝트 연결이 실행되지는 않습니다.
+
+## 피드백과 참여
+
+사용 중 발견한 오류나 기능 제안은 [GitHub Issues](https://github.com/littleduck1219/noteption/issues)에 남겨주세요. 사용 환경, 재현 순서, 기대한 동작과 실제 동작을 적고 스크린샷을 첨부하면 확인에 도움이 됩니다. 로그와 화면의 개인 경로·비밀 값은 가린 뒤 공유해주세요.
+
+## 개발 및 검증
+
+저장소 루트에서 실행합니다.
+
+```bash
+npm test
+npm --prefix desktop run test:ui
+npm run desktop:test
+npm --prefix desktop run build
+npm run pack:dry-run
+```
+
+`npm run desktop:test`와 `npm run desktop:build`는 Apple Silicon macOS 전용입니다. `npm run check`는 로컬 저장소 설정 조회와 연결 dry-run을 포함하므로 설정된 환경에서 사용합니다.
+
+- [배포 준비 상태](docs/releases/2026-12-15-readiness.md)
+- [상세 사용법·설정·탐색 참고](README.reference.md)
+- [썸네일](docs/brand/readme-hero.png) · [투명 배경 아이콘](docs/brand/noteption-mark.png)
+
+현재 패키지 라이선스 표기는 `UNLICENSED`입니다.
