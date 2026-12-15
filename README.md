@@ -17,6 +17,7 @@
 <p align="center">
   <a href="#overview">Overview</a> ·
   <a href="#benefits">Benefits</a> ·
+  <a href="#measurements">Measurements</a> ·
   <a href="#inside-the-app">The app</a> ·
   <a href="#supported-today">Support</a> ·
   <a href="#get-started">Get started</a> ·
@@ -53,6 +54,20 @@ Maintain one cheatsheet document and link it to related projects.
 Agent workflows can record completed work, errors, and follow-ups. Records remain available for review and later tasks.
 
 Records need to be maintained. Retrieval speed, token savings, and recall vary by task and have no general performance guarantee.
+
+## Measurements
+
+Historical development comparisons from December 14, 2026. These compare Noteption revisions, not Noteption against an unaided workflow.
+
+| One known-file editing task, 3 runs per version | Before | After | Change |
+| --- | ---: | ---: | ---: |
+| Mean uncached input + output tokens | 16,421 | 8,541 | −47.99% |
+| Mean task completion time, including preparation | 34.15 s | 28.53 s | −16.46% |
+| Independent edit checks passed | 3/3 | 3/3 | unchanged |
+
+These are whole-task time and bounded edit-correctness results, **not isolated search latency or general answer accuracy**. A separate three-task cleanup comparison (6 runs per version) increased uncached tokens by **3.18%**, reduced completion time by **12.62%**, and passed edit checks in **6/6 runs on each side**. The experiments are separate and are not pooled.
+
+Small synthetic samples, prescribed initial retrievals, and cache/model variation limit the conclusions. [Method, token breakdown, limitations, and source reports](docs/benchmarks/2026-12-14-summary.md).
 
 ## Inside the app
 
