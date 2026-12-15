@@ -2,11 +2,11 @@
   <img src="docs/brand/readme-hero.png" alt="Noteption — Your projects. Your memory." width="100%">
 </p>
 
-<h1 align="center">Your next session starts where you left off.</h1>
+<h1 align="center">Noteption</h1>
 
 <p align="center">
-  Project knowledge, decisions, and development history — connected through Markdown.<br>
-  Manage them on your Mac. Bring the context into your AI workflow.
+  A macOS app, CLI, and agent plugin for Markdown project documentation.<br>
+  Manage notes, decisions, issues, and work records in a folder or Obsidian vault.
 </p>
 
 <p align="center">
@@ -15,47 +15,46 @@
 </p>
 
 <p align="center">
-  <a href="#why-noteption">Why Noteption</a> ·
+  <a href="#overview">Overview</a> ·
+  <a href="#benefits">Benefits</a> ·
   <a href="#inside-the-app">The app</a> ·
   <a href="#supported-today">Support</a> ·
   <a href="#get-started">Get started</a> ·
-  <a href="#questions">Questions</a> ·
-  <a href="README.ko.md">한국어</a>
+  <a href="#questions">Questions</a>
 </p>
+
+<p align="center"><strong>English</strong> · <a href="README.ko.md">한국어</a></p>
 
 ---
 
-## Why Noteption
+## Overview
 
-You fixed the bug. You chose an approach. You know what still needs work.
-Then you open a new AI session and explain it all again.
+Noteption connects a source project to a Markdown wiki. The desktop app manages documents and shared cheatsheets. CLI commands and agent workflows read and record project context. The files can also be opened in a Markdown editor.
 
-**Noteption gives that context a place to live.** It connects a source project to a Markdown wiki, so your notes, decisions, issues, and next steps can be found and reused across sessions. You can read and edit the same files yourself.
+## Benefits
 
 <table>
 <tr>
 <td width="33%" valign="top">
-<h3>Pick up the work.</h3>
-Keep current context and next steps beside the project's history. Give the next session a starting point.
+<h3>Session context</h3>
+Record current state and next steps so they can be consulted in a later session.
 </td>
 <td width="33%" valign="top">
-<h3>Keep the why.</h3>
-Record decisions, evidence, and verification limits alongside the changes. Find the reasoning later.
+<h3>Decision history</h3>
+Store decisions, their reasons, and verification results alongside work records.
 </td>
 <td width="33%" valign="top">
-<h3>Reuse what you learn.</h3>
-Keep shared cheatsheets as one original and connect them to the projects that use them.
+<h3>Shared references</h3>
+Maintain one cheatsheet document and link it to related projects.
 </td>
 </tr>
 </table>
 
-Finish a feature and ask your agent to record the result. Capture an error as an issue. Leave unfinished work as a follow-up. When you return, ask what changed and what comes next.
+Agent workflows can record completed work, errors, and follow-ups. Records remain available for review and later tasks.
 
-These benefits depend on maintaining useful records. There is no blanket claim of faster answers, fewer tokens, or guaranteed recall.
+Records need to be maintained. Retrieval speed, token savings, and recall vary by task and have no general performance guarantee.
 
 ## Inside the app
-
-**Your projects and their knowledge, in one workspace.**
 
 Choose a project, open its wiki, and manage Markdown documents and shared cheatsheets. Preview file changes before connecting a new project.
 
@@ -65,15 +64,15 @@ Choose a project, open its wiki, and manage Markdown documents and shared cheats
   <sub>Browser-rendered app UI with demo data. No personal project data is shown.</sub>
 </p>
 
-### Files you can keep. Context you can inspect.
+### Storage and retrieval
 
-- **Choose your storage.** Use an ordinary folder or an Obsidian vault.
-- **Keep records by purpose.** Separate current context, runbooks, decisions, work records, issues, and follow-ups.
-- **Read the evidence.** CLI and read-only MCP retrieval return original passages with source locations and snapshot hashes.
-- **Keep team rules.** Existing project instructions take precedence over personal memory workflows.
+- **Storage.** Use an ordinary folder or an Obsidian vault.
+- **Record types.** Separate current context, runbooks, decisions, work records, issues, and follow-ups.
+- **Source retrieval.** CLI and read-only MCP retrieval return original passages with source locations and snapshot hashes.
+- **Project rules.** Existing project instructions take precedence over personal memory workflows.
 
 <details>
-<summary><strong>What lives in a project wiki?</strong></summary>
+<summary><strong>Project wiki structure</strong></summary>
 
 | Record | What it holds |
 | --- | --- |
@@ -115,7 +114,7 @@ npm run install:local
 
 You can also run `node /path/to/noteption/bin/noteption.mjs` without installing the global command.
 
-### 2. Choose where your knowledge lives
+### 2. Configure storage
 
 Create or choose an existing directory, then save its location:
 
@@ -140,7 +139,7 @@ noteption setup --project-path "/path/to/project"
 
 Use the actual project directory, never your home directory. Reuse an existing registration for reading and recording; you do not need to run setup again.
 
-### 4. Bring your agent
+### 4. Install an agent plugin
 
 <details>
 <summary><strong>Codex</strong></summary>
@@ -247,7 +246,7 @@ Plugins provide reading and recording workflows. MCP exposes read-only evidence 
 
 </details>
 
-## Build with us
+## Feedback and development
 
 [Report a bug or suggest a feature](https://github.com/littleduck1219/noteption/issues). Include your environment, reproduction steps, and expected versus actual behavior. Remove private paths and secrets from logs and screenshots before sharing.
 
@@ -268,6 +267,6 @@ Desktop test/build scripts require Apple Silicon macOS. `npm run check` also rea
 
 </details>
 
-[한국어](README.ko.md) · [Detailed reference](README.reference.md) · [Release readiness](docs/releases/2026-12-15-readiness.md)
+[Detailed reference](README.reference.md) · [Release readiness](docs/releases/2026-12-15-readiness.md)
 
 <sub>Package license: UNLICENSED. Included dependencies and third-party assets retain their own terms.</sub>
