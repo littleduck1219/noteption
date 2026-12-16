@@ -10,9 +10,10 @@ import * as api from '../lib/hook-evidence.mjs';
 import {retrieveMemory} from '../lib/retrieval.mjs';
 const repository=path.resolve('.');
 // Probe original/metadata admission independently of the optional spare-byte review.
-function fixture(t){
+function fixture(t, stablePath=false){
  const root=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'noteption-evidence-')));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
- const home=path.join(root,'home'),source=path.join(root,'source'),storage=path.join(root,'knowledge'),wiki=path.join(storage,'Projects/Example');
+ const base=stablePath?path.join(root,'p'.repeat(Math.max(1,100-root.length))):root;
+ const home=path.join(base,'home'),source=path.join(base,'source'),storage=path.join(base,'knowledge'),wiki=path.join(storage,'Projects/Example');
  for(const dir of [path.join(home,'.noteption'),source,wiki])fs.mkdirSync(dir,{recursive:true});
  fs.writeFileSync(path.join(home,'.noteption/config.json'),JSON.stringify({storage:{version:1,root:storage,kind:'directory',projectsRoot:'Projects',cheatsheetsRoot:'Cheatsheets',atlas:{enabled:false}}}));
  fs.writeFileSync(path.join(home,'.noteption/projects.json'),JSON.stringify([{id:'p1',name:'Example',projectPath:source,wikiRoot:wiki,storageRoot:storage,central:true}]));
@@ -164,7 +165,7 @@ test('empty indexed knowledge scope is stated for matches and misses without ass
 
 
 test('empty knowledge navigation survives when a matched original cannot fit the hook budget',t=>{
- const f=fixture(t);fs.unlinkSync(f.file);fs.writeFileSync(path.join(f.source,'needle.mjs'),'export function needle(){ return "'+String.fromCharCode(92).repeat(1600)+'"; }\n');
+ const f=fixture(t,true);fs.unlinkSync(f.file);fs.writeFileSync(path.join(f.source,'needle.mjs'),'export function needle(){ return "'+String.fromCharCode(92).repeat(1600)+'"; }\n');
  const result=retrieveMemory({home:f.home,projectPath:f.source,query:f.payload.prompt,mode:'mixed',format:'numbered',budget:6000});assert.equal(result.status,'MATCH');
  const context=api.promptEvidenceContext(f.payload,f.options);assert.match(context,/^NOTEPTION ACTIVE(?: Evidence scope[^\n]*)?\n/);assert.match(context,/Knowledge scan: 0 eligible indexed originals/);assert.match(context,/Evidence scope .*"emitted":0/);assert.ok(Buffer.byteLength(context)<1800);assert.doesNotMatch(context,/export function needle/);
 });

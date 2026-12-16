@@ -6,9 +6,11 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { retrieveMemory,queryMemory,readMemory } from '../lib/retrieval.mjs';
 
-function fixture(t) {
-  const home=fs.mkdtempSync(path.join(os.tmpdir(),'noteption-verification-'));
-  t.after(()=>fs.rmSync(home,{recursive:true,force:true}));
+function fixture(t, stablePath=false) {
+  const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'noteption-verification-'));
+  t.after(()=>fs.rmSync(temporary,{recursive:true,force:true}));
+  const canonical=fs.realpathSync(temporary);
+  const home=stablePath?path.join(canonical,'p'.repeat(Math.max(1,100-canonical.length))):temporary;
   const root=path.join(home,'knowledge'),wiki=path.join(root,'Projects/Example'),source=path.join(home,'source'),config=path.join(home,'.noteption');
   for(const p of [wiki,source,config,path.join(root,'Cheatsheets')])fs.mkdirSync(p,{recursive:true});
   fs.writeFileSync(path.join(config,'config.json'),JSON.stringify({storage:{version:1,root,kind:'directory',projectsRoot:'Projects',cheatsheetsRoot:'Cheatsheets',atlas:{enabled:false}}}));
@@ -97,7 +99,7 @@ test('a pure unverified-scope heading is not positive verification evidence',t=>
 });
 
 test('compact fallback keeps the incomplete-context signal inside the same shared budget',t=>{
- const f=fixture(t);fs.writeFileSync(path.join(f.wiki,'Report.md'),intro+'## Results\nvioletmark passed.\n## Limitations\n'+('unmeasured boundary. '.repeat(250))+'\n');
+ const f=fixture(t,true);fs.writeFileSync(path.join(f.wiki,'Report.md'),intro+'## Results\nvioletmark passed.\n## Limitations\n'+('unmeasured boundary. '.repeat(250))+'\n');
  for(let i=0;i<3;i++)fs.writeFileSync(path.join(f.wiki,`bad-${i}-${'w'.repeat(170)}.md`),Buffer.alloc(1_048_577,120));
  const budget=2000,r=retrieve(f,{budget});assert.equal(r.status,'MATCH');assert.equal(r.results.length,1);assert.ok(r.omittedByBudget>0);assert.deepEqual(r.requirements,['verification-context-incomplete']);assert.equal(r.truncated,true);assert.ok(Buffer.byteLength(JSON.stringify(r))<=budget);r.results.forEach(verify);
 });
@@ -149,7 +151,7 @@ test('spare budget supplies the exact omitted same-file scope without another bo
 });
 
 test('no pointer fits a tight response but mandatory signal and original remain',t=>{
- const f=fixture(t);fs.writeFileSync(path.join(f.wiki,'Report.md'),intro+'## Results\nvioletmark '+'.'.repeat(220)+'\n## Limitations\n'+('unmeasured boundary. '.repeat(250))+'\n');
+ const f=fixture(t,true);fs.writeFileSync(path.join(f.wiki,'Report.md'),intro+'## Results\nvioletmark '+'.'.repeat(220)+'\n## Limitations\n'+('unmeasured boundary. '.repeat(250))+'\n');
  const budget=1500,r=retrieve(f,{budget});assert.equal(r.status,'MATCH');assert.equal(r.results.length,1);assert.match(all(r),/violetmark/);assert.deepEqual(r.requirements,['verification-context-incomplete']);assert.equal(r.truncated,true);assert.equal('contextNavigation' in r,false);assert.ok(Buffer.byteLength(JSON.stringify(r))<=budget);r.results.forEach(verify);
 });
 

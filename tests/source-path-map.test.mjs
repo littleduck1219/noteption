@@ -35,7 +35,7 @@ test('queued directory replaced by symlink aborts without outside paths',t=>{
 });
 test('already scanned directory mutation is caught by final metadata recheck',t=>{
  const root=fixture(t);write(root,'first/a.ts');write(root,'second/b.ts');const open=fs.opendirSync;let changed=false;
- fs.opendirSync=function(p,opts){if(p===path.join(root,'second')&&!changed){changed=true;write(root,'first/new.ts');}return open.call(this,p,opts);};
+ fs.opendirSync=function(p,opts){if(p===path.join(root,'second')&&!changed){changed=true;write(root,'first/new.ts');const changedDirectory=path.join(root,'first');const previous=fs.statSync(changedDirectory);fs.utimesSync(changedDirectory,previous.atime,new Date(previous.mtimeMs+2000));}return open.call(this,p,opts);};
  try{assert.equal(source.sourcePathMap(root),null);}finally{fs.opendirSync=open;}
 });
 test('persistent root replacement and filesystem failures fail conservatively',t=>{
