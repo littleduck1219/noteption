@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {nextRegion} from '../desktop/src/focus-regions.mjs';
+const regions=['list','body','drawer'].map(name=>({name,contains:active=>active===name||active===name+'-button'}));
+test('region cycle wraps both directions without opening closed regions',()=>{assert.equal(nextRegion(regions,'list-button').name,'body');assert.equal(nextRegion(regions,'drawer').name,'list');assert.equal(nextRegion(regions,'list',true).name,'drawer');assert.equal(nextRegion(regions.slice(0,2),'body').name,'list');assert.equal(nextRegion([],null),null);});

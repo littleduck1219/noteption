@@ -1,0 +1,12 @@
+[
+  {"name":"absolute projects", "input":{"contentRoot":".","projectsRoot":"$EXTERNAL"},"valid":false},
+  {"name":"equal absolute projects and cheatsheets", "input":{"contentRoot":".","projectsRoot":"$EXTERNAL","cheatsheetsRoot":"$EXTERNAL","cheatsheetsSeparate":true},"valid":false},
+  {"name":"absolute projects within root", "input":{"contentRoot":".","projectsRoot":"$ROOT/Projects"},"valid":false},
+  {"name":"external cheatsheets", "input":{"contentRoot":".","cheatsheetsRoot":"$EXTERNAL","cheatsheetsSeparate":true},"valid":true},
+  {"name":"project traversal", "input":{"contentRoot":".","projectsRoot":"../escape"},"valid":false},
+  {"name":"content traversal", "input":{"contentRoot":"../escape"},"valid":false},
+  {"name":"absolute content", "input":{"contentRoot":"$EXTERNAL"},"valid":false},
+  {"name":"index traversal", "input":{"contentRoot":".","indexPath":"../escape.md"},"valid":false},
+  {"name":"blank content on save", "input":{"contentRoot":""},"valid":false},
+  {"name":"whitespace content on save", "input":{"contentRoot":"  "},"valid":false}
+]

@@ -1,0 +1,1 @@
+(function(){var root=document.documentElement;root.dataset.astryxTheme='noteption';var theme='system';try{var saved=localStorage.getItem('noteption.theme');if(saved==='light'||saved==='dark')theme=saved;}catch(_){}if(theme!=='system')root.dataset.theme=theme;root.style.colorScheme=theme==='system'?'':theme;})();

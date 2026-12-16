@@ -5,12 +5,12 @@
 <h1 align="center">Noteption</h1>
 
 <p align="center">
-  A macOS app, CLI, and agent plugin for Markdown project documentation.<br>
+  A macOS and Linux app, CLI, and agent plugin for Markdown project documentation.<br>
   Manage notes, decisions, issues, and work records in a folder or Obsidian vault.
 </p>
 
 <p align="center">
-  <strong>Apple Silicon macOS</strong> · Markdown &amp; Obsidian · Codex &amp; Claude Code<br>
+  <strong>Apple Silicon macOS · Linux preview</strong> · Markdown &amp; Obsidian · Codex &amp; Claude Code<br>
   <sub>In development · Source-based setup · Local desktop builds</sub>
 </p>
 
@@ -106,15 +106,15 @@ Choose a project, open its wiki, and manage Markdown documents and shared cheats
 
 | Component | Scope |
 | --- | --- |
-| Desktop | Apple Silicon macOS; storage setup, project connection, wiki and cheatsheet management |
+| Desktop | Apple Silicon macOS and Linux preview; storage setup, project connection, wiki and cheatsheet management |
 | CLI | Node.js 18+; configuration, connection, issue records, evidence retrieval |
 | Agent plugins | Codex and Claude Code workflows and lifecycle hooks |
 | MCP | Read-only tools bound to an explicit profile and project |
 | Storage | Markdown directories and Obsidian vaults |
 
-**Development preview.** Desktop builds are local builds; public macOS signing and notarization are not complete. Intel Mac, Windows, and Linux desktop builds are unsupported. CLI validation on Windows and Linux is not established here.
+**Development preview.** Desktop builds are local builds; public macOS signing and notarization are not complete. Linux x86_64 packages are built on Ubuntu 22.04 CI. Linux arm64 can be built from source but is not runtime-verified. Intel Mac and Windows desktop builds are unsupported. CLI validation on Windows and Linux is not established here.
 
-The desktop and current CLI work described here is in the development checkout. This README update does not itself publish those source changes or an installable app release. Check the [release readiness record](docs/releases/2026-12-15-readiness.md) before choosing a revision to run.
+The desktop and current CLI work described here is in the development checkout. Linux preview packages are published by the Linux desktop release workflow after its checks pass. Check the [release readiness record](docs/releases/2026-12-15-readiness.md) before choosing a revision to run.
 
 ## Get started
 
@@ -278,10 +278,36 @@ npm --prefix desktop run build
 npm run pack:dry-run
 ```
 
-Desktop test/build scripts require Apple Silicon macOS. `npm run check` also reads local configuration and runs a connection dry-run, so use a configured environment.
+Desktop test/build scripts support Apple Silicon macOS and Linux x64/arm64. `npm run check` also reads local configuration and runs a connection dry-run, so use a configured environment.
 
 </details>
 
 [Detailed reference](README.reference.md) · [Release readiness](docs/releases/2026-12-15-readiness.md)
 
 <sub>Package license: UNLICENSED. Included dependencies and third-party assets retain their own terms.</sub>
+
+## Linux desktop (preview)
+
+Download `.deb` or `.AppImage` from [Releases](https://github.com/littleduck1219/noteption/releases). The initial release targets x86_64 on Ubuntu 22.04. CI runs tests, builds both packages and performs a headless native launch smoke test; this is not exhaustive GUI verification on every distribution.
+
+```bash
+sudo apt install ./noteption_*.deb
+# Or use the AppImage (may require libfuse2):
+chmod +x noteption_*.AppImage
+./noteption_*.AppImage
+```
+
+To build from source on Debian/Ubuntu, install Node.js 22+, Rust stable and the [Tauri Linux prerequisites](https://v2.tauri.app/start/prerequisites/):
+
+```bash
+sudo apt update
+sudo apt install libwebkit2gtk-4.1-dev build-essential libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+npm ci
+npm --prefix desktop ci
+npm run desktop:dev
+# Tests and release packages:
+npm run desktop:test
+npm run desktop:build
+```
+
+Packages appear under `desktop/src-tauri/target/release/bundle/{deb,appimage}/`. Obsidian detection uses `$XDG_CONFIG_HOME/obsidian/obsidian.json` or `~/.config/obsidian/obsidian.json`. Sandboxed Obsidian installations can use manual vault selection. Source paths in `~/.noteption/projects.json` are local to each computer; syncing a vault does not make another machine's source path accessible.

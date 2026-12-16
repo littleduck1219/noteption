@@ -1,11 +1,17 @@
-name: ai-os-wiki
-version: 0.2.0
-description: Always-on Obsidian AI OS Wiki project memory for Codex, with CLI-backed project connection.
+name: noteption
+version: 0.1.7
+description: Markdown project memory with project tracking, wiki and shared cheatsheet workflows.
 author: littleduck
 provides_hooks:
   - pre_llm_call
   - pre_gateway_dispatch
 provides_commands:
-  - ai-os-wiki
+  - noteption
+  - project
+  - wiki
+  - cheatsheet
 provides_skills:
-  - ai-os-wiki
+  - noteption
+  - project
+  - wiki
+  - cheatsheet

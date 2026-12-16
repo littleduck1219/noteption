@@ -4,7 +4,7 @@
 
 # Noteption
 
-**Markdown 프로젝트 문서를 관리하는 macOS 앱·CLI·에이전트 플러그인입니다.**
+**Markdown 프로젝트 문서를 관리하는 macOS·Linux 앱·CLI·에이전트 플러그인입니다.**
 
 일반 폴더나 Obsidian 볼트에서 노트, 결정 사항, 이슈와 작업 기록을 관리합니다.
 
@@ -60,13 +60,13 @@ CLI와 읽기 전용 MCP는 질문에 맞는 소스·문서 원문과 경로·�
 
 | 구성 | 지원 내용 |
 | --- | --- |
-| 데스크톱 앱 | Apple Silicon macOS에서 저장소 설정, 프로젝트 연결, 위키·치트시트 관리 |
+| 데스크톱 앱 | Apple Silicon macOS 및 Linux 프리뷰에서 저장소 설정, 프로젝트 연결, 위키·치트시트 관리 |
 | CLI | Node.js 18 이상에서 연결·설정·이슈 기록·원문 조회 |
 | 에이전트 플러그인 | Codex·Claude Code의 목적별 스킬과 세션 훅 |
 | MCP | 프로필과 프로젝트를 지정하는 읽기 전용 원문 조회 |
 | 지식 저장소 | 일반 Markdown 폴더 또는 Obsidian 볼트 |
 
-**현재 개발 중이며 소스 실행·로컬 빌드 기준으로 안내합니다.** 데스크톱은 Intel Mac·Windows·Linux를 지원하지 않습니다. 공개 배포용 macOS 서명·공증은 아직 완료되지 않았습니다. CLI의 Windows·Linux 검증 범위는 별도로 확인해야 합니다.
+**현재 개발 중이며 소스 실행·로컬 빌드 기준으로 안내합니다.** Linux x86_64는 Ubuntu 22.04 CI 패키지 프리뷰로 지원합니다. arm64 소스 빌드는 허용하지만 실제 실행은 미검증입니다. Intel Mac·Windows는 지원하지 않습니다. 공개 배포용 macOS 서명·공증은 아직 완료되지 않았습니다. CLI의 Windows·Linux 검증 범위는 별도로 확인해야 합니다.
 
 현재 앱·CLI 변경은 개발 체크아웃 기준입니다. 문서 배포와 실행 가능한 소스·앱 배포는 별개이므로 [배포 준비 상태](docs/releases/2026-12-15-readiness.md)를 확인하세요.
 
@@ -257,10 +257,35 @@ npm --prefix desktop run build
 npm run pack:dry-run
 ```
 
-`npm run desktop:test`와 `npm run desktop:build`는 Apple Silicon macOS 전용입니다. `npm run check`는 로컬 저장소 설정 조회와 연결 dry-run을 포함하므로 설정된 환경에서 사용합니다.
+`npm run desktop:test`와 `npm run desktop:build`는 Apple Silicon macOS 및 Linux x64/arm64에서 사용할 수 있습니다. `npm run check`는 로컬 저장소 설정 조회와 연결 dry-run을 포함하므로 설정된 환경에서 사용합니다.
 
 - [배포 준비 상태](docs/releases/2026-12-15-readiness.md)
 - [상세 사용법·설정·탐색 참고](README.reference.md)
 - [썸네일](docs/brand/readme-hero.png) · [투명 배경 아이콘](docs/brand/noteption-mark.png)
 
 현재 패키지 라이선스 표기는 `UNLICENSED`입니다.
+
+## Linux 앱 (프리뷰)
+
+[Releases](https://github.com/littleduck1219/noteption/releases)에서 x86_64용 `.deb` 또는 `.AppImage`를 받습니다. Ubuntu 22.04 CI에서 테스트·패키징·가상 화면 기동 검사를 실행하며, 모든 배포판의 전체 GUI 검증을 뜻하지는 않습니다.
+
+```bash
+sudo apt install ./noteption_*.deb
+# AppImage는 실행 권한을 부여합니다. 환경에 따라 libfuse2가 필요합니다.
+chmod +x noteption_*.AppImage
+./noteption_*.AppImage
+```
+
+소스 개발에는 Node.js 22 이상, Rust stable과 Linux 시스템 의존성이 필요합니다.
+
+```bash
+sudo apt update
+sudo apt install libwebkit2gtk-4.1-dev build-essential libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+npm ci
+npm --prefix desktop ci
+npm run desktop:dev
+npm run desktop:test
+npm run desktop:build
+```
+
+패키지 위치: `desktop/src-tauri/target/release/bundle/{deb,appimage}/`. Obsidian 설정은 `$XDG_CONFIG_HOME/obsidian/obsidian.json`, 미설정 시 `~/.config/obsidian/obsidian.json`에서 확인합니다. Flatpak 등 별도 설정 경로는 앱에서 볼트를 직접 선택하세요. 볼트 동기화와 현재 기기의 소스 연결은 별개이며, `~/.noteption/projects.json`의 소스 경로는 각 기기에서 관리합니다.

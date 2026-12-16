@@ -1,19 +1,19 @@
 {
-  "name": "ai-os-wiki-cli",
-  "version": "0.2.0",
-  "description": "Local CLI for connecting projects to an Obsidian-based AI OS / LLM Wiki.",
+  "name": "noteption",
+  "version": "0.1.7",
+  "description": "noteption: local CLI for Markdown project knowledge in Obsidian vaults or ordinary directories.",
   "license": "UNLICENSED",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/littleduck1219/ai-os-wiki-cli.git"
+    "url": "git+https://github.com/littleduck1219/noteption.git"
   },
-  "homepage": "https://github.com/littleduck1219/ai-os-wiki-cli#readme",
+  "homepage": "https://github.com/littleduck1219/noteption#readme",
   "bugs": {
-    "url": "https://github.com/littleduck1219/ai-os-wiki-cli/issues"
+    "url": "https://github.com/littleduck1219/noteption/issues"
   },
   "bin": {
-    "ai-os": "./bin/ai-os.mjs"
+    "noteption": "./bin/noteption.mjs"
   },
   "files": [
     ".claude-plugin/",
@@ -26,23 +26,31 @@
     "plugin.yaml",
     "skills/",
     "scripts/",
-    "README.md"
+    "README.md",
+    "lib/"
   ],
   "engines": {
     "node": ">=18"
   },
   "scripts": {
-    "check": "node --check hooks/ai-os-wiki-activate.js && node --check hooks/ai-os-wiki-session-start.js && node --check hooks/ai-os-wiki-prompt-submit.js && node bin/ai-os.mjs --help && node bin/ai-os.mjs setup --help && node bin/ai-os.mjs config --help && node bin/ai-os.mjs connect-project --help && node bin/ai-os.mjs record-issue --help && node bin/ai-os.mjs config show && node bin/ai-os.mjs setup --project-name ai-os-wiki-cli --project-slug ai-os-wiki-cli --dry-run",
+    "check": "node --check hooks/noteption-activate.js && node --check hooks/noteption-session-start.js && node --check hooks/noteption-prompt-submit.js && node bin/noteption.mjs --help && node bin/noteption.mjs setup --help && node bin/noteption.mjs config --help && node bin/noteption.mjs connect-project --help && node bin/noteption.mjs record-issue --help && node bin/noteption.mjs config show && node bin/noteption.mjs setup --project-name noteption --project-slug noteption --dry-run",
     "install:local": "scripts/install-local.sh",
-    "test": "node --test tests/cli.test.mjs",
-    "pack:dry-run": "npm pack --dry-run"
+    "pack:dry-run": "npm pack --dry-run",
+    "test": "node --test tests/*.test.mjs",
+    "desktop:dev": "node scripts/desktop.mjs dev",
+    "desktop:build": "node scripts/desktop.mjs build",
+    "desktop:test": "node scripts/desktop.mjs test"
   },
   "keywords": [
     "obsidian",
     "llm",
     "wiki",
-    "ai-os",
+    "noteption",
     "codex",
     "claude"
-  ]
+  ],
+  "dependencies": {
+    "@lezer/rust": "1.0.2",
+    "typescript": "5.9.3"
+  }
 }

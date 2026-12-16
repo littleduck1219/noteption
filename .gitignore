@@ -7,3 +7,14 @@
 /docs/ai/
 /.claude/
 /.codex/
+
+# Local desktop build tools and output
+/.devtools/
+/desktop/node_modules/
+/desktop/dist/
+/desktop/src-tauri/target/
+
+# Dependencies and personal reference material
+/node_modules/
+/자료/
+.DS_Store

@@ -1,0 +1,14 @@
+{
+  "identifier": "main-events",
+  "description": "Receive guarded close requests, apply appearance, and preserve native title-bar dragging and double-click behavior.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:window:allow-set-theme",
+    "core:window:allow-start-dragging",
+    "core:window:allow-internal-toggle-maximize"
+  ]
+}

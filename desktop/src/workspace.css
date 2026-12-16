@@ -1,0 +1,265 @@
+/* Hallmark · v2.0.0 · theme: Native Calm (by request) · shape: knowledge workbench · scope: app · signature: quiet persistent navigation */
+/* Hallmark · critique: prioritize document space and scan speed; preserve existing save and recovery handlers. */
+:root { --rail-width: 216px; --workspace-measure: 1440px; }
+.app-shell,.app-shell.has-guard-error { grid-template-columns:var(--rail-width) minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:var(--surface); }
+.app-topbar { grid-column:1;grid-row:1 / span 2;flex-direction:column;align-items:stretch;gap:0;padding:28px 12px 16px;background:var(--bg);border:0;border-right:1px solid var(--line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;min-height:0; }
+.brand { padding:0 12px 32px;gap:8px; }
+.brand-mark { color:var(--accent); }
+.sidebar-section-label { padding:0 12px 8px;font-size:11px; }
+.app-topbar nav { display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:0;border:0;background:transparent;border-radius:0; }
+.app-topbar .nav-item { justify-content:flex-start;width:100%;height:36px;padding:8px 12px;font-size:13px;gap:8px;color:var(--body);border:0; }
+.app-topbar .nav-item.active,.app-topbar .nav-item.active:hover { color:var(--accent);background:var(--selected);box-shadow:none; }
+.app-topbar .nav-indicator { display:none; }
+.sidebar-footer { margin: auto 0 0;padding:16px 8px 0;border-top:1px solid var(--line);flex-wrap:wrap;gap:8px;white-space:normal; }
+.sidebar-footer .storage-summary { width:100%;font-size:11px; }
+.sidebar-footer .version { margin:0 auto 0 0;font-variant-numeric:tabular-nums; }
+.screen { grid-column:2;grid-row:1;position:relative;background:var(--surface); }
+.has-guard-error .screen { grid-row:2; }
+.app-shell.has-guard-error { grid-template-rows:auto minmax(0,1fr); }
+.app-guard-error { grid-column:2;grid-row:1; }
+.workspace { padding:0 32px 24px; }
+.workspace-heading { padding:var(--page-header-top) 0 var(--page-header-bottom); }
+.workspace-heading h1 { font-size:24px;font-weight:600;letter-spacing:0; }
+.workspace-heading p { font-size:13px;margin-top:4px; }
+.project-workspace,.settings-workspace,.library-workspace { max-width:var(--workspace-measure);width:100%;margin-inline:auto; }
+.toolbar { margin-bottom:16px; }
+.search { height:36px;border-color:var(--line);box-shadow:none; }
+.primary { box-shadow:none; }
+.project-collection,.library-body { border:0;border-radius:0;box-shadow:none;background:var(--surface); }
+.project-collection { padding-inline:0; }
+.project-rows,.project-row { grid-template-columns:minmax(0,1fr) max-content max-content;column-gap:16px; }
+.project-row { min-height:68px;padding:12px; }
+.project-row-identity { gap:4px; }
+.project-row-name { font-size:14px;font-weight:600; }
+.project-row .path { font-size:12px;line-height:1.5; }
+.project-row.chosen { box-shadow:inset 2px 0 0 var(--accent);background:var(--selected); }
+.project-status.connected { color:var(--muted);background:transparent; }
+.project-status,.project-runbook { font-size:11px; }
+.note-toolbar { background:var(--surface);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none; }
+.note-row { border-radius:var(--radius-control); }
+.note-render { line-height:1.8; }
+.screen>.detail-drawer { box-shadow:var(--shadow-lg);backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--raised); }
+.storage-overview { border-bottom:1px solid var(--line);padding-bottom:24px; }
+.storage-overview-figure { opacity:.65; }
+@media(max-width:1100px) { :root { --rail-width:184px; }.workspace { padding-inline:24px; }.brand { padding-inline:8px; }.project-row,.project-rows { column-gap:12px; } }
+@media(prefers-reduced-motion:reduce) { .app-topbar .nav-item,.project-row { transition:none; } }
+
+.sidebar-projects { display:flex;flex-direction:column;min-height:0;margin-top:28px;margin-bottom:16px;overflow:hidden; }
+.sidebar-project-list { overflow-y:auto;min-height:0;overscroll-behavior:contain; }
+.sidebar-project { display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;text-align:left;border-radius:var(--radius-control);font-size:12px;color:var(--body); }
+.sidebar-project span { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.sidebar-project.selected { background:var(--selected);color:var(--accent); }
+.app-topbar :is(button,a):focus-visible { outline:2px solid var(--focus);outline-offset:-2px; }
+.app-topbar button:active:not(:disabled):not([aria-disabled="true"]) { background:var(--selected); }
+.app-topbar button:disabled { color:var(--muted);cursor:not-allowed; }
+.workspace-heading h1 { text-wrap:balance; }
+/* Wiki: a compact navigator and an uninterrupted reading canvas. */
+.wiki-workspace { display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);padding:0;max-width:none;gap:0; }
+.wiki-workspace>.workspace-heading { grid-column:1;grid-row:1;padding:20px 16px 12px;gap:8px;border-right:1px solid var(--line); }
+.wiki-workspace>.workspace-heading h1 { font-size:15px; }
+.wiki-workspace>.workspace-heading .workspace-intro>p { display:none; }
+.wiki-workspace>.workspace-heading .primary { font-size:12px;padding:4px 8px;min-height:32px; }
+.wiki-workspace>.library-controls { grid-column:1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:8px;padding:0 16px 12px;margin:0;border-right:1px solid var(--line); }
+.wiki-workspace>.library-controls select { grid-row:1;grid-column:1/-1;width:100%; }
+.wiki-workspace>.library-controls .search { grid-row:2; }
+.wiki-workspace>.library-controls .icon-button { grid-row:2;width:var(--control-row-height);height:var(--control-row-height); }
+.wiki-workspace>.library-body { display:contents; }
+.wiki-workspace .note-list { grid-column:1;grid-row:3;padding:0 8px 16px; }
+.wiki-workspace .note-canvas { grid-column:2;grid-row:1/-1; }
+.wiki-workspace .note-toolbar { padding:12px var(--reading-gutter);min-height:60px;flex-wrap:wrap;gap:8px; }
+.wiki-workspace .note-title { font-size:12px;font-weight:400;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0; }
+.wiki-workspace .note-render { padding:32px var(--reading-gutter); }
+.wiki-workspace .markdown-body { max-width:72ch;margin-inline:auto;word-break:keep-all;overflow-wrap:anywhere; }
+.wiki-workspace .note-list-count { padding:8px;font-size:11px; }
+.document-folder { margin:4px 0; }
+.document-folder>summary { display:flex;align-items:center;gap:8px;min-height:32px;padding:4px 8px;cursor:pointer;list-style:none;font-size:12px;color:var(--body);border-radius:var(--radius-control); }
+.document-folder>summary::-webkit-details-marker { display:none; }
+.document-folder[open]>summary>svg:first-child { transform:rotate(90deg); }
+.document-folder>summary:hover { background:var(--hover); }
+.document-folder>summary:focus-visible { outline:2px solid var(--focus);outline-offset:-2px; }
+.document-folder>.document-folder { margin-left:12px; }
+.document-folder .note-row { margin-left:12px;width:calc(100% - 12px); }
+.wiki-workspace .note-row { display:flex;align-items:center;gap:8px;min-height:32px;padding:8px;border:0;border-radius:var(--radius-control); }
+.wiki-workspace .note-row-title { font-size:12px;font-weight:400;line-height:1.6;overflow-wrap:anywhere; }
+.wiki-workspace .note-row.selected { background:var(--selected);color:var(--accent);box-shadow:none; }
+@media(max-width:1100px) { .wiki-workspace { grid-template-columns:220px minmax(0,1fr);padding:0; }.wiki-workspace .note-actions { gap:4px; }.wiki-workspace .note-toolbar { padding:12px var(--reading-gutter); } }
+.document-outline { display:none; }
+@media(min-width:1440px) {
+ .wiki-workspace .note-canvas.mode-read { padding-right:160px;position:relative; }
+ .document-outline { display:flex;flex-direction:column;position:absolute;right:12px;top:84px;bottom:48px;width:136px;overflow-y:auto;border-left:1px solid var(--line);padding-left:12px;gap:4px; }
+ .document-outline p { font-size:11px;color:var(--muted);margin:0 0 8px; }
+ .document-outline button { text-align:left;font-size:12px;line-height:1.6;padding:4px;border-radius:var(--radius-control);color:var(--body); }
+}
+/* Native screenshot correction: prevent legacy column rows and header shrink. */
+.wiki-workspace>.workspace-heading { align-items:center;overflow:visible; }
+.wiki-workspace>.workspace-heading .workspace-intro { flex:1;min-width:0; }
+.wiki-workspace>.workspace-heading .workspace-intro> :not(h1) { display:none; }
+.wiki-workspace>.workspace-heading .primary { flex:0 0 32px;width:32px;height:32px;padding:0;position:relative; }
+.wiki-workspace .new-document-label { display:none; }
+.wiki-workspace>.workspace-heading .disabled-reason { top:calc(100% + 8px);bottom:auto;right:0; }
+.wiki-workspace .note-row { flex-direction:row;justify-content:flex-start;align-items:center;min-height:36px; }
+.wiki-workspace .note-row-title { min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;color:inherit; }
+.document-folder>summary { min-width:0; }
+.document-folder>summary>span { min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.document-folder>summary>svg { flex-shrink:0; }
+/* Storage settings are the primary workspace; connections are an optional inspector. */
+.workspace.settings-workspace { max-width:var(--workspace-measure); }
+.storage-settings-form { max-width:var(--settings-measure);margin:0 0 var(--settings-group-gap); }
+.storage-settings-fields { display:flex;flex-direction:column;gap:var(--settings-input-gap); }
+.storage-settings-fields>.field-label { margin:calc(var(--settings-item-gap) - var(--settings-input-gap)) 0 0; }
+.storage-settings-fields>.field-label:first-child { margin-top:var(--settings-field-gap); }
+.storage-settings-fields>h3 { margin:0; }
+.storage-settings-fields .section-divider { margin:var(--settings-input-gap) 0; }
+.storage-settings-fields .field-hint { margin:0;font-size:12px;color:var(--muted); }
+.storage-settings-fields .toggle-row { padding-block:8px; }
+.storage-settings-fields .root-path,.storage-root-row .root-path { padding:var(--settings-field-gap);background:var(--bg);border:var(--titlebar-line) solid var(--line);border-radius:var(--radius-control); }
+.storage-settings-fields .atlas-fields { display:flex;flex-direction:column;gap:8px; }
+.storage-settings-footer { display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding-block:24px;border-bottom:1px solid var(--line); }
+.storage-settings-footer .save-button { width:auto;min-width:160px; }
+.storage-discovery { max-width:var(--settings-measure);margin:0 0 var(--settings-group-gap); }
+.storage-discovery>summary { cursor:pointer;padding:12px 0;color:var(--body);font-size:13px; }
+.storage-discovery>summary:focus-visible { outline:2px solid var(--focus); }
+.storage-discovery .storage-discovery-heading { margin-top:20px; }
+/* Connection inspector: stack the source and descendants at drawer widths. */
+#storage-details .connection-map { display:block;width:100%;min-width:0;padding:0;margin:0 0 24px;border:0;box-shadow:none;background:transparent; }
+#storage-details .map-source { width:100%;max-width:none;min-height:56px;margin:0 0 16px;padding:12px;background:var(--bg); }
+#storage-details .map-source strong { white-space:normal;overflow-wrap:anywhere; }
+#storage-details .map-source::after { display:none; }
+#storage-details .map-branches { margin:0;padding:0; }
+#storage-details .map-children { margin-left:8px;padding-left:12px; }
+#storage-details .map-branch::before,#storage-details .map-node::before { display:none; }
+#storage-details .map-branch>.map-node { display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;min-height:72px;padding:12px;text-align:left; }
+#storage-details .map-node>.node-port { display:none; }
+#storage-details .map-node>span:nth-child(2) { min-width:0; }
+#storage-details .map-node strong { word-break:keep-all;overflow-wrap:break-word;font-size:13px; }
+#storage-details .map-node small { overflow-wrap:anywhere; }
+#storage-details .node-state { justify-content:space-between;white-space:normal; }
+#storage-details .inspector-body { min-width:0;overflow-x:clip; }
+#storage-details .storage-overview-figure { max-width:100%;width:100%; }
+/* Projects: known source location above actionable document health. */
+.project-rows,.project-row { grid-template-columns:minmax(0,1fr) 24px; }
+.project-row-heading { display:flex;align-items:baseline;gap:12px;min-width:0; }
+.project-row-heading .project-row-name { flex-shrink:0;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.project-row-heading .path { display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.project-row-statuses { display:flex;align-items:center;flex-wrap:wrap;gap:8px; }
+.project-row-statuses .project-status { padding:0;background:transparent; }
+.project-row-chevron { display:flex;align-items:center;justify-content:center;color:var(--muted); }
+.project-row-chevron svg { transform:none; }
+
+
+
+/* Stable list geometry: reserve identity and status slots in every state. */
+.project-row { height:80px;min-height:80px;max-height:80px;padding:12px; }
+.project-row .project-row-identity { display:grid;grid-template-rows:24px 24px;gap:4px;min-width:0;align-content:center; }
+.project-row-heading { display:grid;grid-template-columns:clamp(144px,18vw,240px) minmax(0,1fr);align-items:center;gap:12px;height:24px; }
+.project-row-heading .project-row-name { max-width:none;min-width:0;line-height:24px; }
+.project-row-heading .path { line-height:24px; }
+.project-row-statuses,.project-row-statuses:empty { display:flex;flex-wrap:nowrap;gap:8px;min-width:0;height:24px;overflow:hidden; }
+.project-row-statuses .project-status,.project-row-statuses .project-runbook { display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;line-height:24px;max-height:24px; }
+.project-row-statuses .project-runbook { flex-shrink:0;padding-block:0; }
+.project-row-chevron { align-self:center;height:24px; }
+/* Two-stage navigation: centered destinations, utility controls below. */
+.app-topbar { position:relative;display:grid;grid-template-rows:auto 1fr auto;align-items:stretch;overflow:visible; }
+.app-topbar .brand { padding:0 8px;min-height:36px; }
+.app-topbar .nav-collapse { position:absolute;top:76px;right:20px;width:28px;height:28px;border:0; }
+.app-topbar nav { align-self:center;display:flex;flex-direction:column;gap:8px; }
+.sidebar-footer { margin:0;padding:16px 0 0;display:flex;align-items:center;justify-content:center;gap:12px; }
+.sidebar-footer>.nav-item { width:100%; }
+.sidebar-footer .version { width:100%;margin:0;text-align:center; }
+.nav-compact { --rail-width:64px; }
+.nav-compact .app-topbar { padding:24px 8px 16px; }
+.nav-compact .brand { justify-content:center;padding:0; }
+.nav-compact .brand> :not(.brand-mark),.nav-compact .nav-label,.nav-compact .version { display:none; }
+.nav-compact .app-topbar .nav-item { justify-content:center;padding:8px;width:48px;height:40px; }
+.nav-compact .app-topbar .nav-collapse { right:18px; }
+.nav-compact .sidebar-footer { flex-direction:column;padding-top:12px;gap:8px; }
+.nav-compact .theme-switch { flex-direction:column; }
+.nav-compact .theme-error { max-width:48px;overflow-wrap:anywhere; }
+.wiki-nav-picker { min-width:0; }
+.wiki-project-popover { position:fixed;z-index:50;width:304px;max-height:min(480px,calc(100dvh - 32px));display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--line);border-radius:var(--radius-panel);background:var(--raised);box-shadow:var(--shadow-lg); }
+.wiki-project-popover::before { content:'';position:absolute;left:-6px;top:20px;width:10px;height:10px;background:var(--raised);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg); }
+.wiki-picker-heading { display:flex;align-items:center;justify-content:space-between;gap:12px; }
+.wiki-picker-heading h2 { font-size:14px;margin:0; }
+.wiki-picker-heading .icon-button { width:28px;height:28px;border:0; }
+.wiki-project-popover>.search { flex:none;margin:0; }
+.wiki-picker-list { overflow-y:auto;min-height:0;overscroll-behavior:contain; }
+.wiki-picker-row { display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:8px;text-align:left;border-radius:var(--radius-control);font-size:13px; }
+.wiki-picker-row>span { flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden; }
+.wiki-picker-row[aria-current="page"] { background:var(--selected);color:var(--accent); }
+.wiki-picker-list p { font-size:12px;color:var(--muted);padding:8px; }
+
+.wiki-project-scope { grid-column:1/-1;grid-row:1;display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;padding:8px 0;color:var(--ink); }
+/* Keep navigation popovers above the independently stacked workspace. */
+.app-topbar { z-index:20; }
+.wiki-project-popover .search input:focus-visible { outline:none;box-shadow:none; }
+/* Sidebar utilities share a stable footer; collapse belongs beside theme controls. */
+.app-topbar .nav-collapse,.nav-compact .app-topbar .nav-collapse { position:static;top:auto;right:auto;flex:none;width:36px;height:36px; }
+.sidebar-footer,.nav-compact .sidebar-footer { display:grid;min-height:0;align-content:start;align-items:stretch;justify-content:stretch;gap:var(--sidebar-utility-gap);padding:var(--sidebar-utility-inset) 0 0; }
+.nav-compact .sidebar-footer .nav-collapse,.nav-compact .sidebar-footer .theme-popover-trigger { width:48px;height:40px;border:0; }
+.theme-popover { position:fixed;z-index:50;width:184px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--raised);border:1px solid var(--line);border-radius:var(--radius-panel);box-shadow:var(--shadow-lg); }
+.theme-popover::before { content:'';position:absolute;left:-6px;bottom:24px;width:10px;height:10px;background:var(--raised);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg); }
+.theme-popover>p { font-size:12px;color:var(--muted);margin:0;padding:0 8px; }
+.theme-popover .theme-switch { display:flex;flex-direction:column;width:100%;padding:0;gap:4px;background:transparent; }
+.theme-popover .theme-switch button { display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;height:32px;padding:8px;font-size:13px;border-radius:var(--radius-control); }
+.theme-popover .theme-switch button[aria-checked="true"] { color:var(--accent);background:var(--selected);box-shadow:none; }
+.locale-setting { display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:8px 24px;max-width:760px;margin:0 auto 24px;padding-bottom:24px;border-bottom:1px solid var(--line);align-items:center; }
+.locale-setting label { font-size:14px;font-weight:600; }
+.locale-setting p { grid-column:1/-1;margin:0;color:var(--muted);font-size:12px; }
+html[lang="en"] .heading-actions { flex-shrink:0; }
+.brand-symbol { display:block;width:24px;height:24px;object-fit:contain; }
+html[data-theme="dark"] .brand-symbol { filter:invert(1); }
+@media(prefers-color-scheme:dark) { html:not([data-theme="light"]) .brand-symbol { filter:invert(1); } }
+.settings-appearance { max-width:var(--settings-measure);margin:0 0 var(--settings-group-gap);padding-bottom:24px;border-bottom:1px solid var(--line); }
+.settings-appearance>h2 { font-size:17px;margin:0 0 20px; }
+.settings-theme-row { display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:24px; }
+.settings-theme-row .theme-switch { flex-direction:row; }
+.settings-theme-row .theme-switch button { display:flex;align-items:center;gap:8px;width:auto;padding:8px 12px; }
+.settings-appearance .locale-setting { margin:0;padding:0;border:0; }
+.settings-storage-heading { margin-block-end:var(--settings-section-gap); }
+.settings-storage-heading h2 { margin:0;font-size:var(--settings-heading-size); }
+.storage-location-setting { margin-block-end:var(--settings-field-gap);gap:var(--settings-input-gap); }
+.storage-location-setting>.field-label { margin:0; }
+.storage-root-row,.storage-root-row .root-path { min-width:0; }
+.storage-root-row .root-path { flex:1; }
+.storage-root-value { min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.storage-root-row .storage-choose,.settings-storage-heading button { flex:none;white-space:nowrap; }
+/* Native macOS title-bar overlay reserves traffic lights; content begins below it. */
+.app-shell.has-native-toolbar { grid-template-rows:var(--titlebar-height) minmax(0,1fr); }
+.app-shell.has-native-toolbar.has-guard-error { grid-template-rows:var(--titlebar-height) auto minmax(0,1fr); }
+.has-native-toolbar .app-topbar { grid-row:2/-1; }
+.has-native-toolbar .screen { grid-row:2; }
+.has-native-toolbar.has-guard-error .screen { grid-row:3; }
+.has-native-toolbar .app-guard-error { grid-column:2;grid-row:2; }
+.app-toolbar { grid-column:1/-1;grid-row:1;position:relative;z-index:30;min-width:0;height:var(--titlebar-height);padding-inline:var(--titlebar-controls-inset) var(--titlebar-gap);background:var(--bg);border-bottom:var(--titlebar-line) solid var(--line);user-select:none; }
+.app-toolbar .nav-collapse { position:static;flex:none;width:var(--titlebar-control-size);height:var(--titlebar-control-size);border:0; }
+.app-toolbar-name { position:absolute;inset-inline-start:50%;transform:translateX(-50%);pointer-events:none; }
+
+.app-toolbar .nav-collapse:focus-visible { outline-offset:calc(var(--titlebar-line) * -2); }
+.app-toolbar { padding-block-start:var(--titlebar-line); }
+.app-toolbar .nav-collapse:not([aria-disabled="true"]):active { transform:none;opacity:var(--titlebar-pressed-opacity); }
+
+/* Docs and Source keep fixed slots while availability changes their semantic color. */
+.project-row-statuses .project-health { flex:none;height:var(--project-health-height);line-height:var(--project-health-height);padding-inline:var(--project-health-padding);border:0;border-radius:var(--project-health-radius);box-shadow:none;font-weight:500;text-align:center; }
+.project-row-statuses .health-docs { width:var(--project-health-docs-width); }
+.project-row-statuses .health-source { width:var(--project-health-source-width); }
+.project-row-statuses .health-available { color:var(--success);background:var(--success-bg); }
+.project-row-statuses .health-unavailable { color:var(--danger);background:var(--danger-bg); }
+.project-row-statuses .project-health:focus-visible { outline-offset:calc(var(--project-health-outline) * -2); }
+.project-row-statuses .project-health { transition:color var(--fast) var(--ease),background-color var(--fast) var(--ease); }
+@media(prefers-reduced-motion:reduce) { .project-row-statuses .project-health { transition:none; } }
+
+.project-status-description { display:none; }
+.project-status-tooltip { position:fixed;z-index:var(--status-tooltip-layer);width:max-content;max-width:min(var(--status-tooltip-width),calc(100vw - var(--status-tooltip-inset) * 2));max-height:calc(100dvh - var(--status-tooltip-inset) * 2);overflow:auto;padding:var(--status-tooltip-padding);background:var(--raised);color:var(--ink);border:var(--project-health-outline) solid var(--line-strong);border-radius:var(--radius-field);box-shadow:var(--shadow-md);white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:auto;user-select:text; }
+.project-status-tooltip>* { color:inherit;line-height:1.6; }
+
+/* Shared page rhythm; Wiki keeps its compact navigator header. */
+.workspace:not(.wiki-workspace)>.workspace-heading { padding-block:var(--page-header-top) var(--page-header-bottom); }
+.workspace:not(.wiki-workspace)>.workspace-heading>:is(.workspace-title,.workspace-intro) { gap:var(--page-copy-gap); }
+.workspace:not(.wiki-workspace)>.workspace-heading p { margin:0; }
+.workspace:not(.wiki-workspace)>.workspace-heading .workspace-intro>span { display:block; }
+.project-workspace>.toolbar,.library-workspace:not(.wiki-workspace)>.library-controls { margin-bottom:var(--page-controls-gap); }
+.project-workspace>.toolbar>.icon-button,.library-controls>.icon-button { box-sizing:border-box;width:var(--control-row-height);height:var(--control-row-height);min-height:var(--control-row-height);padding:0; }
+.project-workspace>.toolbar .search,.library-controls .search,.library-controls>select { box-sizing:border-box;height:var(--control-row-height);min-height:var(--control-row-height); }
+.wiki-workspace>.library-controls { grid-template-columns:minmax(0,1fr) var(--control-row-height); }
+.wiki-workspace .mode-read :is(.note-toolbar,.note-render,.note-status) { max-width:calc(var(--reading-measure) + var(--reading-gutter) * 2);padding-inline:var(--reading-gutter); }
+.wiki-workspace .note-status { padding-inline:var(--reading-gutter); }

@@ -1,0 +1,145 @@
+[
+  {
+    "name": "plain",
+    "valid": true,
+    "input": {
+      "version": 1,
+      "kind": "directory",
+      "projectsRoot": "Projects",
+      "cheatsheetsRoot": "Cheatsheets",
+      "atlas": {
+        "enabled": false
+      }
+    },
+    "atlas": {
+      "enabled": false
+    }
+  },
+  {
+    "name": "custom atlas",
+    "valid": true,
+    "input": {
+      "version": 1,
+      "kind": "obsidian",
+      "projectsRoot": "Knowledge/Projects",
+      "cheatsheetsRoot": "Reference",
+      "atlas": {
+        "enabled": true,
+        "property": "Topic",
+        "projectConnector": "Project Wiki",
+        "connectorFolder": "Indexes"
+      }
+    },
+    "atlas": {
+      "enabled": true,
+      "property": "Topic",
+      "projectConnector": "Project Wiki",
+      "connectorFolder": "Indexes"
+    }
+  },
+  {
+    "name": "traversal",
+    "valid": false,
+    "input": {
+      "version": 1,
+      "kind": "directory",
+      "projectsRoot": "../escape",
+      "cheatsheetsRoot": "Cheatsheets",
+      "atlas": {
+        "enabled": false
+      }
+    }
+  },
+  {
+    "name": "root alias",
+    "valid": false,
+    "input": {
+      "version": 1,
+      "kind": "directory",
+      "projectsRoot": ".",
+      "cheatsheetsRoot": "Cheatsheets",
+      "atlas": {
+        "enabled": false
+      }
+    }
+  },
+  {
+    "name": "reserved property",
+    "valid": false,
+    "input": {
+      "version": 1,
+      "kind": "directory",
+      "projectsRoot": "Projects",
+      "cheatsheetsRoot": "Cheatsheets",
+      "atlas": {
+        "enabled": true,
+        "property": "title",
+        "projectConnector": "Wiki",
+        "connectorFolder": "Indexes"
+      }
+    }
+  },
+  {
+    "name": "sibling layout",
+    "valid": true,
+    "input": {
+      "version": 1,
+      "kind": "directory",
+      "projectsRoot": "Study/Projects",
+      "cheatsheetsRoot": "Reference",
+      "atlas": {
+        "enabled": false
+      },
+      "contentRoot": "Study",
+      "cheatsheetsSeparate": false,
+      "indexEnabled": false,
+      "indexPath": "Study/Listing.md"
+    },
+    "atlas": {
+      "enabled": false
+    },
+    "expectedCheatsheetsRoot": "Study/Cheatsheets"
+  },
+  {
+    "name": "unsafe content",
+    "valid": false,
+    "input": {
+      "version": 1,
+      "kind": "directory",
+      "projectsRoot": "Study/Projects",
+      "cheatsheetsRoot": "Reference",
+      "atlas": {
+        "enabled": false
+      },
+      "contentRoot": "../outside"
+    }
+  },
+  {
+    "name": "unsafe index",
+    "valid": false,
+    "input": {
+      "version": 1,
+      "kind": "directory",
+      "projectsRoot": "Study/Projects",
+      "cheatsheetsRoot": "Reference",
+      "atlas": {
+        "enabled": false
+      },
+      "indexPath": "../index.md"
+    }
+  },
+  {
+    "name": "non markdown index",
+    "valid": false,
+    "input": {
+      "version": 1,
+      "kind": "directory",
+      "projectsRoot": "Study/Projects",
+      "cheatsheetsRoot": "Reference",
+      "atlas": {
+        "enabled": false
+      },
+      "indexPath": "index.json"
+    }
+  }
+]
