@@ -1,0 +1,5 @@
+[
+  {"name":"default legacy layout","layout":{},"expected":{"contentRoot":"noteption","projectsRoot":"noteption/Projects","cheatsheetsRoot":"Cheatsheets","cheatsheetsSeparate":true,"indexPath":"noteption/Indexes/📕 Projects.md"}},
+  {"name":"custom siblings","layout":{"projectsRoot":"Study/Projects","cheatsheetsRoot":"Study/Cheatsheets"},"expected":{"contentRoot":"Study","cheatsheetsSeparate":false,"cheatsheetsRoot":"Study/Cheatsheets","indexPath":"Study/Indexes/📕 Projects.md"}},
+  {"name":"custom separate","layout":{"projectsRoot":"Study/Projects","cheatsheetsRoot":"Reference"},"expected":{"contentRoot":"Study","cheatsheetsSeparate":true,"cheatsheetsRoot":"Reference","indexPath":"Study/Indexes/📕 Projects.md"}}
+]

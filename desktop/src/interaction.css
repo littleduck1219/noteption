@@ -1,0 +1,16 @@
+/* Hallmark · v2.0.0 · theme: Native Calm · scope: app · signature: consistent restrained feedback */
+/* Critique: feedback must clarify interaction without moving stable layout or delaying state. */
+:root { --feedback-fast:130ms;--feedback-enter:180ms;--feedback-scene:260ms;--feedback-ease:cubic-bezier(.16,1,.3,1); }
+[data-astryx-theme] button,[data-astryx-theme] a,[data-astryx-theme] input,[data-astryx-theme] select,[data-astryx-theme] textarea,[data-astryx-theme] summary { transition:background-color var(--feedback-fast) var(--feedback-ease),color var(--feedback-fast) var(--feedback-ease),border-color var(--feedback-fast) var(--feedback-ease),opacity var(--feedback-fast) var(--feedback-ease),transform var(--feedback-fast) var(--feedback-ease); }
+button:active:not(:disabled):not([aria-disabled="true"]) { transform:translateY(1px); }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible { transition-duration:0ms; }
+.document-folder>summary>svg:first-child { transition:transform var(--feedback-enter) var(--feedback-ease); }
+.document-folder[open]>.document-folder,.document-folder[open]>.note-row { animation:interaction-enter var(--feedback-enter) var(--feedback-ease); }
+.disabled-reason { transition:opacity var(--feedback-fast) var(--feedback-ease); }
+@keyframes interaction-enter { from { opacity:0;transform:translateY(-2px); } to { opacity:1;transform:none; } }
+@media(prefers-reduced-motion:reduce) {
+ [data-astryx-theme] button,[data-astryx-theme] a,[data-astryx-theme] input,[data-astryx-theme] select,[data-astryx-theme] textarea,[data-astryx-theme] summary { transition-duration:80ms;transition-property:background-color,color,border-color,opacity; }
+ button:active:not(:disabled):not([aria-disabled="true"]) { transform:none; }
+ .document-folder>summary>svg:first-child { transition:none; }
+ .document-folder[open]>.document-folder,.document-folder[open]>.note-row { animation:none; }
+}

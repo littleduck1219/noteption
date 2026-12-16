@@ -1,0 +1,30 @@
+{
+  "name": "noteption-desktop",
+  "version": "0.1.7",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 1420 --strictPort",
+    "build": "npm run build:theme && tsc --noEmit && vite build",
+    "tauri": "tauri",
+    "test:ui": "node tests/connection-map.mjs && node --test tests/theme.test.mjs && node tests/library-display.mjs && node --test tests/project-preview.mjs tests/i18n.test.mjs",
+    "build:theme": "astryx theme build src/themes/noteption/noteptionTheme.ts"
+  },
+  "dependencies": {
+    "@astryxdesign/cli": "0.7.24",
+    "@astryxdesign/core": "0.7.24",
+    "@astryxdesign/theme-neutral": "0.7.24",
+    "@tauri-apps/api": "^2",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5",
+    "vite": "^6"
+  }
+}

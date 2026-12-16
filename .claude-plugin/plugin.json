@@ -1,7 +1,7 @@
 {
-  "name": "ai-os-wiki",
-  "version": "0.2.0",
-  "description": "Always-on Obsidian AI OS Wiki project memory for Claude Code.",
+  "name": "noteption",
+  "version": "0.1.7",
+  "description": "noteption: Project tracking, wiki and shared cheatsheets in an Obsidian vault or ordinary Markdown directory.",
   "author": {
     "name": "littleduck",
     "url": "https://github.com/littleduck1219"

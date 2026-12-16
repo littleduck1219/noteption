@@ -1,14 +1,14 @@
 {
-  "name": "ai-os-wiki",
+  "name": "noteption",
   "interface": {
-    "displayName": "AI OS Wiki"
+    "displayName": "noteption"
   },
   "plugins": [
     {
-      "name": "ai-os-wiki",
+      "name": "noteption",
       "source": {
         "source": "url",
-        "url": "https://github.com/littleduck1219/ai-os-wiki-cli.git",
+        "url": "https://github.com/littleduck1219/noteption.git",
         "ref": "main"
       },
       "policy": {

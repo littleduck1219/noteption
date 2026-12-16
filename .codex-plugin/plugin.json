@@ -1,26 +1,26 @@
 {
-  "name": "ai-os-wiki",
-  "version": "0.2.0",
-  "description": "Connect the current project to the Obsidian AI OS Wiki through ai-os-wiki-cli.",
+  "name": "noteption",
+  "version": "0.1.7",
+  "description": "Project tracking, wiki and shared cheatsheets in an Obsidian vault or ordinary Markdown directory.",
   "author": {
     "name": "littleduck"
   },
-  "homepage": "https://github.com/littleduck1219/ai-os-wiki-cli",
-  "repository": "https://github.com/littleduck1219/ai-os-wiki-cli",
+  "homepage": "https://github.com/littleduck1219/noteption",
+  "repository": "https://github.com/littleduck1219/noteption",
   "license": "UNLICENSED",
   "keywords": [
     "obsidian",
     "wiki",
-    "ai-os",
+    "noteption",
     "codex",
     "project-memory"
   ],
   "skills": "./skills/",
   "hooks": "./hooks/claude-codex-hooks.json",
   "interface": {
-    "displayName": "AI OS Wiki",
-    "shortDescription": "Connect projects to an Obsidian AI OS Wiki",
-    "longDescription": "Use AI OS Wiki to create or update project wiki structure, repo pointer files, runbooks, issue records, work records, and follow-ups through the ai-os-wiki-cli.",
+    "displayName": "noteption",
+    "shortDescription": "Project tracking, wiki and shared cheatsheets",
+    "longDescription": "Connect Markdown storage and manage project work records, wiki knowledge and reusable cheatsheets with project associations. Supports Obsidian vaults and ordinary directories.",
     "developerName": "littleduck",
     "category": "Developer Tools",
     "capabilities": [
@@ -30,8 +30,10 @@
       "Write"
     ],
     "defaultPrompt": [
-      "이 프로젝트를 AI OS Wiki에 연결해줘",
-      "이 프로젝트 위키를 초기화해줘"
+      "이 프로젝트를 noteption에 연결해줘",
+      "project 스킬로 프로젝트 진행 상황을 기록해줘",
+      "wiki 스킬로 프로젝트 지식을 정리해줘",
+      "cheatsheet 스킬로 재사용할 공식을 저장해줘"
     ],
     "brandColor": "#22C55E"
   }

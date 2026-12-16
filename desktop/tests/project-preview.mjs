@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import { lineDiff, slugError, DIFF_WORK_LIMIT, shortenProjectPath } from '../src/project-preview.mjs';
+const diff = lineDiff('first\nold\nkeep\nold2\nlast', 'first\nnew\nkeep\nnew2\nlast');
+assert.deepEqual(diff.before.map(x => x.changed), [false,true,false,true,false]);
+assert.deepEqual(diff.after.map(x => x.changed), [false,true,false,true,false]);
+assert.deepEqual(lineDiff('a\nb', 'a\nx\nb').after.map(x=>x.changed),[false,true,false]);
+assert.deepEqual(lineDiff('a\nx\nb','a\nb').before.map(x=>x.changed),[false,true,false]);
+assert.deepEqual(lineDiff('same','same').after,[{text:'same',changed:false}]);
+assert.deepEqual(lineDiff('', 'new').after,[{text:'new',changed:true}]);
+assert.deepEqual(lineDiff('gone', '').before,[{text:'gone',changed:true}]);
+assert.equal(slugError('가'.repeat(33)), '');
+assert.notEqual(slugError('가'.repeat(34)), '');
+for (const invalid of ['', '-bad', '_bad','../bad','bad name','é','ᄀ']) assert.notEqual(slugError(invalid),'');
+assert.equal(slugError('Project_1-한글'),'');
+console.log('project preview: diff and backend slug parity checks passed');
+for (let seed = 1; seed <= 100; seed++) {
+  let n = seed;
+  const random = () => (n = (n * 1664525 + 1013904223) >>> 0) % 5;
+  const before = Array.from({ length: random() + 1 }, () => String(random())).join('\n');
+  const after = Array.from({ length: random() + 1 }, () => String(random())).join('\n');
+  const result = lineDiff(before, after);
+  assert.equal(result.before.map(x => x.text).join('\n'), before);
+  assert.equal(result.after.map(x => x.text).join('\n'), after);
+  assert.deepEqual(result.before.filter(x => !x.changed).map(x=>x.text), result.after.filter(x => !x.changed).map(x=>x.text));
+}
+assert.deepEqual(lineDiff('a\n', 'a').before.map(x=>x.changed), [false,true]);
+console.log('project preview: 100 repeated-line reconstruction cases passed');
+
+const largeBefore = ['shared start', ...Array.from({length: 30000}, (_, i) => `before ${i}`), 'shared end'].join('\n');
+const largeAfter = ['shared start', ...Array.from({length: 30000}, (_, i) => `after ${i}`), 'shared end'].join('\n');
+const large = lineDiff(largeBefore, largeAfter);
+assert.equal(large.coarse, true);
+assert.ok(large.work <= DIFF_WORK_LIMIT);
+assert.equal(large.before.map(x => x.text).join('\n'), largeBefore);
+assert.equal(large.after.map(x => x.text).join('\n'), largeAfter);
+assert.equal(large.before[0].changed, false);
+assert.equal(large.after.at(-1).changed, false);
+assert.ok(large.before.slice(1,-1).every(x=>x.changed));
+const longCommon = lineDiff('same\n'.repeat(100000) + 'old', 'same\n'.repeat(100000) + 'new');
+assert.equal(longCommon.coarse, true);
+assert.equal(longCommon.work, DIFF_WORK_LIMIT);
+assert.equal(longCommon.before.filter(x=>x.changed).length, 1);
+console.log('project preview: large rewrite and long-common-prefix budgets passed');
+
+const roots = { wikiRoot: '/storage/wiki', projectPath: '/work/project', storageRoot: '/storage' };
+assert.equal(shortenProjectPath('/storage/wiki/Runbook.md', roots), '위키/Runbook.md');
+assert.equal(shortenProjectPath('/work/project/.ai-os/CODEX.md', roots), '프로젝트/.ai-os/CODEX.md');
+assert.equal(shortenProjectPath('/storage/index.md', roots), '저장소/index.md');
+assert.equal(shortenProjectPath('/storage/wiki', roots), '위키');
+assert.equal(shortenProjectPath('/work/project-other/file', roots), '/work/project-other/file');
+assert.equal(shortenProjectPath('/storage/wiki-other/file', roots), '저장소/wiki-other/file');
+assert.equal(shortenProjectPath('/outside/storage/wiki/file', roots), '/outside/storage/wiki/file');
+assert.equal(shortenProjectPath('/storage/wiki/file', { ...roots, projectPath: '' }), '위키/file');
+assert.equal(shortenProjectPath('/outside/file', { wikiRoot: '', projectPath: '', storageRoot: '' }), '/outside/file');
+assert.equal(shortenProjectPath('/storage/wiki/file', { ...roots, wikiRoot: '/storage/wiki/' }), '위키/file');
+assert.equal(shortenProjectPath('/file', { ...roots, storageRoot: '/' }), '저장소/file');
+console.log('project preview: path root boundaries and empty roots passed');

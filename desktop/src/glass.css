@@ -1,0 +1,36 @@
+/* Shared glass material; palette and density are owned by the Astryx noteption theme. */
+.glass-overlay, .glass-panel, .glass-toolbar,
+.screen > .detail-drawer, .app-topbar, .note-toolbar, .discard-dialog {
+  --glass-fill: var(--glass-panel);
+  background: linear-gradient(135deg,var(--glass-reflection),transparent 65%),var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur)) saturate(125%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(125%);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-depth),var(--glass-inset);
+}
+.glass-overlay { --glass-fill: var(--glass-overlay); }
+.glass-toolbar, .app-topbar, .note-toolbar, .discard-dialog { --glass-fill: var(--glass-toolbar); }
+.app-topbar { border-width: 0 0 1px; box-shadow: var(--glass-inset); }
+.note-toolbar { border-width: 0 0 1px; box-shadow: var(--glass-inset); }
+/* One blur layer per drawer, including its scrolling body and pinned footer. */
+.detail-drawer > .inspector-heading,
+.detail-drawer > .inspector-body,
+.detail-drawer > .inspector-footer { background: transparent; }
+.detail-drawer :is(input:not([type="checkbox"]),select,textarea,.search) { background:var(--surface); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-overlay, .glass-panel, .glass-toolbar,
+  .screen > .detail-drawer, .app-topbar, .note-toolbar, .discard-dialog { background:var(--raised); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-overlay, .glass-panel, .glass-toolbar,
+  .screen > .detail-drawer, .app-topbar, .note-toolbar, .discard-dialog {
+    background:var(--raised); backdrop-filter:none; -webkit-backdrop-filter:none;
+  }
+}
+@media (forced-colors: active) {
+  .glass-overlay, .glass-panel, .glass-toolbar,
+  .screen > .detail-drawer, .app-topbar, .note-toolbar, .discard-dialog {
+    background:Canvas; border-color:CanvasText; box-shadow:none;
+    backdrop-filter:none; -webkit-backdrop-filter:none;
+  }
+}
