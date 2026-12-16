@@ -2,7 +2,7 @@
 
 ![Noteption — Your projects. Your memory.](docs/brand/readme-hero.png)
 
-Markdown 프로젝트 위키·작업 기록·공용 치트시트를 관리하는 macOS 앱과 에이전트 플러그인이다. 기존 noteption에서 제품명을 변경했다.
+Markdown 프로젝트 위키·작업 기록·공용 치트시트를 관리하는 macOS·Linux 앱과 에이전트 플러그인이다. 기존 noteption에서 제품명을 변경했다.
 
 ## 저장소 설정 (1단계)
 
@@ -298,7 +298,7 @@ npm run desktop:build
 
 Node.js 22.13+, Rust stable, Xcode/Command Line Tools가 필요하다. Node.js는 개발 빌드에만 사용하며 설치된 앱은 별도 Node.js를 요구하지 않는다. 프로젝트 내부 `.devtools/cargo` 설치가 있으면 실행 스크립트가 이를 사용하고, 없으면 시스템 cargo를 사용한다. 개발 서버는 `127.0.0.1:1420`에만 바인딩한다.
 
-결과 앱: `desktop/src-tauri/target/release/bundle/macos/noteption.app`. 앱은 **Apple Silicon(M 시리즈) macOS 전용**이다. Intel 빌드·검증은 지원하지 않는다. 번들은 로컬 검증용이며 배포용 서명·공증을 제공하지 않는다.
+결과 앱: `desktop/src-tauri/target/release/bundle/macos/noteption.app`. 앱은 **Apple Silicon(M 시리즈) macOS 및 Linux 프리뷰**를 지원한다. Linux 설치·의존성·검증 범위는 README.md의 Linux desktop 절을 따른다. Intel 빌드·검증은 지원하지 않는다. 번들은 로컬 검증용이며 배포용 서명·공증을 제공하지 않는다.
 
 - 자동 감지는 `~/Library/Application Support/obsidian/obsidian.json`의 등록된 볼트 목록을 읽는다. 이 파일은 내부 형식이므로 변경·누락·접근 실패 시 안내하고 직접 선택으로 진행한다. 디스크 전체 검색은 하지 않는다.
 - `.obsidian`이 있는 직접 선택 폴더는 볼트로 제안한다. 사용자 지정 설정 폴더를 사용하는 볼트도 저장소 유형을 직접 바꿔 연결할 수 있다.
